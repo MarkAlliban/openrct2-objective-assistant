@@ -1,4 +1,7 @@
-import { SUCCESS_COLOUR } from "../../constants";
+import {
+  API_VERSION_SECTION_LENGTH_FIX,
+  SUCCESS_COLOUR,
+} from "../../constants";
 import { getRideName, getTypeName } from "../../helpers/list-elements";
 import {
   updateTimeData,
@@ -44,9 +47,10 @@ export const displayGuests = (
       softGuestCapRealtime = 1000;
     }
     rides.forEach((ride: TRideExtended) => {
-      // BUG: For Mobius coasters we should use the length of the first segment, but this isn't exposed by the plugin API.
       if (
-        (ride.ride.rideLength || 0) >= 600 &&
+        ((context.apiVersion >= API_VERSION_SECTION_LENGTH_FIX
+          ? ride.ride.stations[0].segmentLength
+          : ride.ride.rideLength) || 0) >= 600 &&
         (ride.ride.excitement || 0) >= 600
       ) {
         softGuestCapPotential += (ride.typeData.bonusValue || 0) * 2;
@@ -105,10 +109,22 @@ export const displayGuests = (
     { stallCount: 0, stallBonus: 0, facilityCount: 0, facilityBonus: 0 },
   );
   const stallsRow = stallCount
-    ? [["{PALEGOLD}Stalls", `{PALEGOLD}x${stallCount}`, `{PALEGOLD}${stallBonus}`]]
+    ? [
+        [
+          "{PALEGOLD}Stalls",
+          `{PALEGOLD}x${stallCount}`,
+          `{PALEGOLD}${stallBonus}`,
+        ],
+      ]
     : [];
   const facilitiesRow = facilityCount
-    ? [["{PALEGOLD}Facilities", `{PALEGOLD}x${facilityCount}`, `{PALEGOLD}${facilityBonus}`]]
+    ? [
+        [
+          "{PALEGOLD}Facilities",
+          `{PALEGOLD}x${facilityCount}`,
+          `{PALEGOLD}${facilityBonus}`,
+        ],
+      ]
     : [];
 
   const ridesFiltered = rides.filter(

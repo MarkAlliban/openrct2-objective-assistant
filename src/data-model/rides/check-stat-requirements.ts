@@ -1,3 +1,4 @@
+import { API_VERSION_SECTION_LENGTH_FIX } from "../../constants";
 import { TStatRequirementResult } from "./get-extended-rides";
 import { TRideTypeData } from "./get-ride-type";
 import { TTrackData } from "./track-scan";
@@ -89,14 +90,20 @@ export const checkStatRequirements = (
         ride.excitement > -1 &&
         ride.maxNegativeVerticalGs < statRequirements.maxNegativeG,
     });
-  // BUG: For Mobius coasters we should count only the length of the first segment, but this isn't exposed by the plugin API.
+  // segmentLength was introduced in version 0.5.7
   if (statRequirements.rideLength)
     reqs.push({
       type: "rideLength",
       name: "Ride length",
       required: statRequirements.rideLength,
-      actual: ride.rideLength,
-      met: ride.rideLength >= statRequirements.rideLength,
+      actual:
+        context.apiVersion >= API_VERSION_SECTION_LENGTH_FIX
+          ? ride.stations[0].segmentLength
+          : ride.rideLength,
+      met:
+        (context.apiVersion >= API_VERSION_SECTION_LENGTH_FIX
+          ? ride.stations[0].segmentLength
+          : ride.rideLength) >= statRequirements.rideLength,
     });
   // BUG: Inversions isn't exposed by the plugin API. We count them by scanning the track but this also includes inversions that the train doesn't pass through.
   if (statRequirements.inversions)

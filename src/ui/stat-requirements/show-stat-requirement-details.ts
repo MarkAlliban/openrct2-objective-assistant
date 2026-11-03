@@ -116,7 +116,7 @@ export const showStatRequirementDetails = (
     "lengthNote",
     null,
     !!(
-      ride.trackData?.length &&
+      ride.ride.stations.filter((station) => station.length > 0).length > 1 &&
       ride.statRequirementResults.find((req) => req.type === "rideLength")
     ),
   );

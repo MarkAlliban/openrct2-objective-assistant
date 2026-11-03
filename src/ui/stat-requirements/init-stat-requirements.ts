@@ -1,4 +1,5 @@
 import {
+  API_VERSION_SECTION_LENGTH_FIX,
   ICONS,
   INFO_COLOUR,
   UI_VALUE_HEIGHT,
@@ -88,7 +89,7 @@ export const initStatRequirements = (
       y: WINDOW_HEIGHT - 30,
       width: REQUIREMENT_DETAILS_WIDTH - 10,
       height: UI_VALUE_HEIGHT * 2,
-      text: `${INFO_COLOUR}* Multi-station rides may\ncalculate length wrong!`,
+      text: `${INFO_COLOUR}* ${context.apiVersion >= API_VERSION_SECTION_LENGTH_FIX ? "For multi-station rides\nuse only the 1st section" : "Multi-station rides may\ncalculate length wrong!"}`,
       isVisible: false,
     },
 

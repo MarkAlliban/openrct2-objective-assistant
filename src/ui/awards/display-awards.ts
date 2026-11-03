@@ -1,4 +1,5 @@
 import {
+  API_VERSION_RIDE_POPULARITY_FIX,
   API_VERSION_STAFF_FIX,
   DAZZLING_COLOURS,
   ERROR_COLOUR,
@@ -33,27 +34,21 @@ const getExclusions = (award: AwardType) => {
 
 export const displayAwards = (
   window: Window,
-  objectiveAssistant: TObjectiveAssistant
+  objectiveAssistant: TObjectiveAssistant,
 ) => {
   // Get guest thoughts
   const thoughts = objectiveAssistant.guestThoughts;
 
   // Get ride data
   const allRides = objectiveAssistant.rides;
-  const rides = allRides.filter(
-    (ride) => ride.ride.classification === "ride",
-  );
-  const openRides = rides.filter(
-    (ride) => ride.ride.status === "open",
-  );
-  const trackedRides = openRides.filter(
-    (ride) => ride.ride.rideLength > 0,
-  );
-
-  // BUG: https://github.com/OpenRCT2/OpenRCT2/issues/26266
-  // This should be based on popularity, not satisfaction. Popularity is not exposed by the API.
+  const rides = allRides.filter((ride) => ride.ride.classification === "ride");
+  const openRides = rides.filter((ride) => ride.ride.status === "open");
+  const trackedRides = openRides.filter((ride) => ride.ride.rideLength > 0);
   const disappointingRides = rides.filter(
-    (ride) => ride.ride.satisfaction < 6,
+    (ride) =>
+      (context.apiVersion >= API_VERSION_RIDE_POPULARITY_FIX
+        ? ride.ride.popularity || 0
+        : ride.ride.satisfaction || 0) < 6,
   ).length;
   const dazzlingRides = trackedRides.filter((ride) =>
     ride.ride.colourSchemes.some((scheme) =>
@@ -75,12 +70,10 @@ export const displayAwards = (
     (ride) => ride.typeData.category === "gentle",
   ).length;
   const foodStalls = allRides.filter(
-    (ride) =>
-      ride.ride.type === 28 && ride.ride.status === "open",
+    (ride) => ride.ride.type === 28 && ride.ride.status === "open",
   );
   const toilets = allRides.filter(
-    (ride) =>
-      ride.ride.type === 36 && ride.ride.status === "open",
+    (ride) => ride.ride.type === 36 && ride.ride.status === "open",
   );
 
   // Do some calculations
@@ -92,9 +85,8 @@ export const displayAwards = (
   const hungryThoughts = thoughts.hungry!;
   const toiletThoughts = thoughts.toilet!;
   const lostThoughts = thoughts.lost! + thoughts.cant_find!;
-  const foodTypes = new Set(
-    foodStalls.map((ride) => ride.ride.object.shopItem),
-  ).size;
+  const foodTypes = new Set(foodStalls.map((ride) => ride.ride.object.shopItem))
+    .size;
   const staff = map.getAllEntities("staff");
   const staffTypes = new Set(staff.map((s) => s.staffType)).size;
 

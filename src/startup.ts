@@ -7,8 +7,6 @@ export function startup() {
 
   // Enable menu item and open window
   if (typeof ui !== "undefined") {
-    ui.registerMenuItem(TITLE, () =>
-      openWindow(objectiveAssistant),
-    );
+    ui.registerMenuItem(TITLE, () => openWindow(objectiveAssistant));
   }
 }
