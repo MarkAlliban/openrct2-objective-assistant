@@ -35,6 +35,14 @@ export const sortRides = (rides: TRideExtended[], sortBy: TSortTable) => {
         (b.finances?.valueCalculated || 0)
         ? -sortBy.direction
         : sortBy.direction;
+    if (
+      sortBy.key === "Base" &&
+      a.finances?.baseValue !== b.finances?.baseValue
+    )
+      return (a.finances?.baseValue || 0) >
+        (b.finances?.baseValue || 0)
+        ? -sortBy.direction
+        : sortBy.direction;
     if (sortBy.key === "Exc" && a.ride.excitement !== b.ride.excitement)
       return (a.ride.excitement || 0) > (b.ride.excitement || 0)
         ? -sortBy.direction

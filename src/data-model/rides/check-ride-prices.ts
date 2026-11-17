@@ -48,6 +48,7 @@ export const checkRidePrices = (
       : null;
 
   // Get the ride value
+	const baseValue = ride.value * typeData.bonusValue * 4;
   const valueCalculated = getRideValue(ride, guestCount || 0, typeData.bonusValue);
 
   // Adjust for age, and reduce by 25% if there are multiple rides of the same type
@@ -70,6 +71,7 @@ export const checkRidePrices = (
     value,
     agedValues,
     maxPrices: agedValues.map((value) => (value !== null ? value * 2 : null)),
-		valueCalculated
+		valueCalculated,
+		baseValue
   };
 };

@@ -74,6 +74,15 @@ export const getCurrentPrice = (price: number, recommendedPrice: number) => {
   return `${Math.round(price) === Math.round((recommendedPrice || 0) * 10) ? SUCCESS_COLOUR : ""}${formatCurrency2dp(price || 0)}`;
 };
 
+export const getBaseValueString = (ride: TRideExtended) => {
+  if (
+    ride.finances?.baseValue === null ||
+    ride.finances?.baseValue === undefined
+  )
+    return `${ERROR_COLOUR}???`;
+  return `${formatCurrency(ride.finances.baseValue * 10)}`;
+};
+
 export const getValueString = (ride: TRideExtended) => {
   if (
     ride.finances?.valueCalculated === null ||

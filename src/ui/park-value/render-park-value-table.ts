@@ -25,8 +25,13 @@ export const renderParkValueTable = (
       canSort: true,
     },
     {
+      header: "Base",
+      width: 70,
+      canSort: true,
+    },
+    {
       header: "Value",
-      width: 80,
+      width: 70,
       canSort: true,
     },
   ];

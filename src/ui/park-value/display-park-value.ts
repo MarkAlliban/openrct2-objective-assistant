@@ -1,6 +1,7 @@
 import { SUCCESS_COLOUR } from "../../constants";
 import { formatCurrency } from "../../helpers/format-currency";
 import {
+  getBaseValueString,
   getRideName,
   getRidersString,
   getValueString,
@@ -18,6 +19,7 @@ const renderParkValueTableRow = (ride: TRideExtended) => {
     getRideName(ride),
     getRidersString(ride),
     `${ride.typeData.bonusValue}`,
+    getBaseValueString(ride),
     getValueString(ride),
   ];
   return cols;
@@ -35,7 +37,15 @@ export const displayParkValue = (
 
   const guestsRow =
     park.guests > 0
-      ? [["{PALEGOLD}Guests", `{PALEGOLD}${park.guests}`, "{PALEGOLD}0", `{PALEGOLD}${formatCurrency(park.guests * 70)}`]]
+      ? [
+          [
+            "{PALEGOLD}Guests",
+            `{PALEGOLD}${park.guests}`,
+            "{PALEGOLD}7",
+            `{PALEGOLD}${formatCurrency(park.guests * 70)}`,
+            `{PALEGOLD}${formatCurrency(park.guests * 70)}`,
+          ],
+        ]
       : [];
 
   // Update park value widget

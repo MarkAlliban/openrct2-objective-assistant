@@ -24,6 +24,7 @@ export type TRideFinances = {
   agedValues: (number | null)[];
   maxPrices: (number | null)[];
   valueCalculated: number;
+	baseValue: number;
 };
 
 export interface TRideExtended {
