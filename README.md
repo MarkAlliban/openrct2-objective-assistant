@@ -1,6 +1,12 @@
 # An OpenRCT2 plugin to help achieve your objective!
 
-A multi-tab plugin that helps monitor your objective progress and various other park statistics that aren't normally visible in-game.
+A multi-tab plugin that helps monitor your objective progress and various other park statistics that aren't normally visible in-game. There are other plugins that can do many of the same things this one does, but mine combines a lot of the tasks that I find useful, all in one place - as well as some features that I couldn't find in other plugins.
+
+Main features:
+* Show scenario objective and how much progress you've made
+* Manage ride prices, park entrance fee and food/drink/merch prices
+* Show park award eligibility
+* Show ride stat requirements and which rides meet them
 
 <img src="https://raw.githubusercontent.com/MarkAlliban/openrct2-objective-assistant/main/screenshots/tab3.png" width="400"> <img src="https://raw.githubusercontent.com/MarkAlliban/openrct2-objective-assistant/main/screenshots/tab5.png" width="400"> <img src="https://raw.githubusercontent.com/MarkAlliban/openrct2-objective-assistant/main/screenshots/tab6.png" width="400"> <img src="https://raw.githubusercontent.com/MarkAlliban/openrct2-objective-assistant/main/screenshots/tab7.png" width="400">
 
@@ -14,8 +20,11 @@ A multi-tab plugin that helps monitor your objective progress and various other 
 * List of rides, stalls and facilities, and how much each one contributes to the soft guest cap.
 
 **Tab 3: Park value objectives**
-* Current park value, target.
+* Current park value and scenario target.
 * List of rides and number of guests, and how much each one contributes to park value.
+* "Base" shows the value of that ride before guest count is taken into account.
+* "Value" shows the actual contribution to park value.
+* NB. since the guest count isn't exposed by the plugin API, we calculate it ourselves, so it may be a bit inaccurate.
 
 **Tab 4: Coaster-building objectives**
 * How many qualifying coasters are required and how many are completed.
@@ -23,13 +32,13 @@ A multi-tab plugin that helps monitor your objective progress and various other 
 
 **Tab 5: Ride prices**
 * Maximise your monthly ride ticket income.
-* Show a table of ride prices you can charge at certain age bands. The highlighted one is the current max price.
-* The current price is shown first: green means maxed out, red too much to ride, orange too low. Black is OK but not optimal.
-* Buttons to set all rides to max price, long-term unchanging price, low price or free. Free transport rides are unaffected.
-* "Auto prices" will auto update all ride prices to their max, even if you close the plugin.
-* "Click prices to set" allows you to click in the table to set the ride to that price.
-* The table goes up to 63 months because if you haven't achieved your objective in 8 years then you probably don't need more columns on this table anyway.
-* Although it doesn't display more than 63 months the auto prices does keep working past then.
+* The current price is shown first: green means maximum, red too much to ride, orange too low. Black is OK but not optimal.
+* Choice of price strategy: max price, low price, or free. Free transport rides are unaffected.
+* "Auto prices" will auto update all ride prices to the selected strategy, even if you close the plugin.
+* "Auto park entrance" sets the park entrance (when scenario allows):
+	* "Maximum affordable" charges the maximum guests will pay, taking guest spawning cash into account.
+	* "Good value" sets it to the maximum that qualifies for "Best value park" award.
+	* Auto park entrance and auto ride prices should be combined with caution! When charging a park entrance fee, maximum ride price drops significantly. It's usually better to choose to charge for either park entrance or rides - not both.
 
 **Tab 6: Food and merch prices**
 * Maximise your monthly food, drink and merchandise income.
@@ -49,9 +58,12 @@ A multi-tab plugin that helps monitor your objective progress and various other 
 * Awards turn green when you're eligible, and gold when you're awarded them.
 
 **Tab 8: Stat requirements**
-* Show rides stat requirements
-* Identify which rides are currently failing stat requirements
-* Improve your rides' ratings by making sure they meet all requirements
+* Show rides stat requirements.
+* Identify which rides are currently failing stat requirements.
+* Improve your rides' ratings by making sure they meet all requirements.
+* There are a few stat requirements which can't be properly calculated due to data not being exposed by the plugin API:
+	* Number of inversions (and requirements that are negated by an inversion)
+	* Underground percentage
 
 
 ## How to use
