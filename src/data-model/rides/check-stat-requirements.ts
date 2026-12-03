@@ -8,7 +8,6 @@ const HEIGHT_TO_UNITS = 4 / 3;
 type TTrackInfo = {
   inversions: number;
   length: number;
-  firstLength: number;
   underground: number;
   specialPieces: number;
 };
@@ -33,14 +32,12 @@ export const checkStatRequirements = (
       length: a.length + segment.length,
       underground: a.underground + segment.underground,
       specialPieces: a.specialPieces + segment.specialPieces,
-      firstLength: a.firstLength || segment.length,
     }),
     {
       inversions: 0,
       length: 0,
       underground: 0,
       specialPieces: 0,
-      firstLength: 0,
     },
   ) || {};
 
