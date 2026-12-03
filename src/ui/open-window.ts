@@ -1,4 +1,4 @@
-import { openRideWindow } from "../actions/open-ride-window";
+import { clickRideWindow } from "../actions/click-ride-window";
 import { setRidePrice } from "../actions/rides-set-all-prices";
 import { readValue } from "../helpers/storage";
 import {
@@ -22,21 +22,21 @@ export const openWindow = (objectiveAssistant: TObjectiveAssistant) => {
 
   // Closure of the ride ID's to make the ride lists clickable
   let dataRideIDs: number[] = [];
-  const clickRideList = (row: number) => openRideWindow(dataRideIDs[row]);
+  const clickRideList = (row: number) => clickRideWindow(dataRideIDs[row]);
   let selectedRide: number = -1;
   const clickStatList = (row: number) => (selectedRide = dataRideIDs[row]);
   // Closure of the ride ID's and prices to make the price list clickable
   let dataRidePrices: { id: number; price: number | null | undefined }[] = [];
   const ridePriceClick = (row: number, col: number) => {
     if (!objectiveAssistant.parkProperties.canSetRidePrices) return;
-    if (col < 3) return openRideWindow(dataRidePrices[row].id);
+    if (col < 3) return clickRideWindow(dataRidePrices[row].id);
     setRidePrice(dataRidePrices[row].id, dataRidePrices[row].price || 0, true);
   };
   // Closure of the shop ID's and prices to make the price list clickable
   let dataShopPrices: { id: number; price: number; isPrimary: boolean }[] = [];
   const shopPriceClick = (row: number, col: number) => {
     if (!objectiveAssistant.parkProperties.canSetShopPrices) return;
-    if (col !== 3) return openRideWindow(dataShopPrices[row].id);
+    if (col !== 3) return clickRideWindow(dataShopPrices[row].id);
     setRidePrice(
       dataShopPrices[row].id,
       dataShopPrices[row].price * 10,

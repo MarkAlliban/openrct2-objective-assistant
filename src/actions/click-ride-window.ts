@@ -1,5 +1,4 @@
-// BUG: The API can't open the ride window. Best we can do is move the viewport to it.
-export const openRideWindow = (rideId: number | undefined) => {
+export const clickRideWindow = (rideId: number | undefined) => {
   if (rideId === undefined) return;
   const ride = map.getRide(rideId);
   if (ride && ride.stations.length > 0) {
