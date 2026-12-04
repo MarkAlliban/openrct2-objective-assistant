@@ -1,5 +1,6 @@
 import { TObjectiveTarget } from "../objective";
 import { TRideExtended } from "./get-extended-rides";
+import { API_VERSION_CUSTOMER_HISTORY } from "../../constants";
 import { checkBuildingObjective } from "./check-building-objective";
 import { checkRidePrices } from "./check-ride-prices";
 import { checkStatRequirements } from "./check-stat-requirements";
@@ -26,11 +27,19 @@ export const rideExtend = (
   const buildingObjective = checkBuildingObjective(objective, ride);
 
   // Get the guest history for this ride
-  const trackerInfo = guestCount;
-  const guestHistory = {
-    count: trackerInfo?.count,
-    error: trackerInfo?.error,
-  };
+  const guestHistory =
+    context.apiVersion >= API_VERSION_CUSTOMER_HISTORY
+      ? {
+          count: ride.customerHistory?.reduce(
+            (total: number, customers: number) => total + customers,
+            0,
+          ),
+          error: 0,
+        }
+      : {
+          count: guestCount?.count,
+          error: guestCount?.error,
+        };
 
   // Scan the track to get Mobius segment lengths, inversions, underground percentage
   const trackData = trackScan(ride, typeData);
