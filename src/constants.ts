@@ -78,10 +78,10 @@ export const DAZZLING_COLOURS = [5, 14, 20, 30];
 //	- "Guests in the last 5 minutes" is a ride stat that is not exposed, and quite data intensive to calculate
 //	- For stat requirements, number of inversions isn't exposed (we scan track instead but it isn't reliable)
 //	- For stat requirements, underground percent is not exposed (we scan track instead but it isn't reliable)
-export const API_VERSION_SECTION_LENGTH_FIX = 124; // ride.station[x].segmentLength didn't exist. Fixed in 0.5.7.
-export const API_VERSION_RIDE_POPULARITY_FIX = 124; // ride.popularity didn't exist. Fixed in 0.5.7.
-export const API_VERSION_STAFF_FIX = 116; // "Best staff" award didn't require 1 of each staff type. Fixed in 0.5.4.
-export const API_VERSION_FLYING_RC_FIX = 113; // Flying rollercoaster didn't negate "Number of drops" stat requirement when inversion is present. Fixed in 0.5.1.
+export const API_VERSION_SECTION_LENGTH_FIX = 127; // ride.station[x].segmentLength didn't exist. Fixed in 0.5.7: https://github.com/OpenRCT2/OpenRCT2/pull/27298
+export const API_VERSION_RIDE_POPULARITY_FIX = 127; // ride.popularity didn't exist. Fixed in 0.5.7: https://github.com/OpenRCT2/OpenRCT2/pull/27291
+export const API_VERSION_STAFF_FIX = 116; // "Best staff" award didn't require 1 of each staff type. Fixed in 0.5.4: https://github.com/OpenRCT2/OpenRCT2/pull/26843
+export const API_VERSION_FLYING_RC_FIX = 113; // Flying rollercoaster didn't negate "Number of drops" stat requirement when inversion is present. Fixed in 0.5.1: https://github.com/OpenRCT2/OpenRCT2/pull/26420
 // API VERSIONS:
 //	0.5.7		124
 //	0.5.6		124
