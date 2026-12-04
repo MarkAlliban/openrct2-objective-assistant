@@ -1,29 +1,73 @@
-/*
-COLOUR IDs:
-0: Black							1: Gray							2: White							3: Dark purple
-4: Light purple				5: Bright purple		6: Dark blue					7: Light blue
-8: Icy blue						9: Dark water				10: Light water				11: Saturated green
-12: Dark green				13: Moss green			14: Bright green			15: Olive green
-16: Dark olive green	17: Bright yellow		18: Yellow						19: Dark yellow
-20: Light orange			21: Dark orange			22: Light brown				23: Saturated brown
-24: Dark brown				25: Salmon pink			26: Bordeaux red			27: Saturated red
-28: Bright red				29: Dark pink				30: Bright pink				31: Light pink
+export const COLOURS = {
+  black: 0,
+  gray: 1,
+  white: 2,
+  darkPurple: 3,
+  lightPurple: 4,
+  brightpurple: 5,
+  darkBlue: 6,
+  LightBlue: 7,
+  icyBlue: 8,
+  darkWater: 9,
+  lightWater: 10,
+  saturatedGreen: 11,
+  darkGreen: 12,
+  mossGreen: 13,
+  brightGreen: 14,
+  oliveGreen: 15,
+  darkOliveGreen: 16,
+  brightYellow: 17,
+  yellow: 18,
+  darkYellow: 19,
+  lightOrange: 20,
+  darkOrange: 21,
+  lightBrown: 22,
+  saturatedBrown: 23,
+  darkBrown: 24,
+  salmonPink: 25,
+  bordeauxRed: 26,
+  saturatedRed: 27,
+  brightRed: 28,
+  darkPink: 29,
+  brightPink: 30,
+  lightPink: 31,
+  deepWater: 50,
+  umber: 52,
+  gold: 56,
+  amber: 57,
+  amethyst: 58,
+  asparagus: 59,
+  burntPink: 61,
+  cactus: 62,
+  caramel: 63,
+  copper: 64,
+  crimson: 65,
+  darkerWater: 66,
+  emerald: 67,
+  indigo: 68,
+  pesto: 69,
+  pineGreen: 70,
+  ruby: 71,
+  deepBlue: 72,
+  silver: 73,
+};
 
+/*
 COLOURS THAT CAN BE USED FOR TEXT eg. {RED}:
-BLACK					Black							#000
-GREY					Grey							#888
-WHITE					White							#fff
-RED						Red								#f00
-GREEN					Green							#0f0
-YELLOW				Yellow						#ff0
-TOPAZ					Orange						#FFB76B
-CELADON				Light green				#AFDBC3
-BABYBLUE			Light blue				#8FD3F3
-PALELAVENDER	Light purple			#D7C3F3
-PALEGOLD			Dirty yellow			#DBC787
-LIGHTPINK			Pink							#FFBFBF
-PEARLAQUA			Light bluish			#83CFCF
-PALESILVER		Grey-yellow				#CFC3AB
+BLACK					#000
+GREY					#888
+WHITE					#fff
+RED						#f00
+GREEN					#0f0
+YELLOW				#ff0
+TOPAZ					#FFB76B
+CELADON				#AFDBC3
+BABYBLUE			#8FD3F3
+PALELAVENDER	#D7C3F3
+PALEGOLD			#DBC787
+LIGHTPINK			#FFBFBF
+PEARLAQUA			#83CFCF
+PALESILVER		#CFC3AB
 
 TEXT STYLES:
 NEWLINE
@@ -39,8 +83,8 @@ export const TITLE = "Objective Assistant";
 export const WINDOW_WIDTH = 410;
 export const WINDOW_HEIGHT = 355;
 export const WINDOW_HEIGHT_MIN = 150;
-export const BACKGROUND_COLOUR = 3;
-export const FOREGROUND_COLOUR = 4;
+export const BACKGROUND_COLOUR = COLOURS.darkPurple;
+export const FOREGROUND_COLOUR = COLOURS.lightPurple;
 
 export const TICKS_PER_SECOND = 40;
 export const TICKS_PER_MONTH = 65536;
@@ -71,7 +115,12 @@ export const WARNING_DAYS = 31;
 
 export const RIDE_LIFECYCLE_NOT_CUSTOM_DESIGN = 1 << 18;
 export const TRACK_DESIGN_FLAG = 1 << 5;
-export const DAZZLING_COLOURS = [5, 14, 20, 30];
+export const DAZZLING_COLOURS = [
+  COLOURS.brightpurple,
+  COLOURS.brightGreen,
+  COLOURS.lightOrange,
+  COLOURS.brightPink,
+];
 
 // This plugin works with OpenRCT2 0.5.0 or higher, which is when the new JS engine was introduced.
 // However, some bugs are fixed and features are introduced in later versions. We need to track those that affect us:
