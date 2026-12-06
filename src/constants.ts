@@ -155,6 +155,7 @@ export const API_VERSION_RIDE_POPULARITY_FIX = 127; // ride.popularity didn't ex
 export const API_VERSION_STAFF_FIX = 116; // "Best staff" award didn't require 1 of each staff type. Fixed in 0.5.4: https://github.com/OpenRCT2/OpenRCT2/pull/26843
 export const API_VERSION_FLYING_RC_FIX = 113; // Flying rollercoaster didn't negate "Number of drops" stat requirement when inversion is present. Fixed in 0.5.1: https://github.com/OpenRCT2/OpenRCT2/pull/26420
 // API VERSIONS:
+//	0.5.8		127
 //	0.5.7		124
 //	0.5.6		124
 //	0.5.5		122
