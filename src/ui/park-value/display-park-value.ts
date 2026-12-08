@@ -1,4 +1,4 @@
-import { SUCCESS_COLOUR } from "../../constants";
+import { INFO_COLOUR, SUCCESS_COLOUR } from "../../constants";
 import { formatCurrency } from "../../helpers/format-currency";
 import {
   getBaseValueString,
@@ -39,11 +39,11 @@ export const displayParkValue = (
     park.guests > 0
       ? [
           [
-            "{PALEGOLD}Guests",
-            `{PALEGOLD}${park.guests}`,
-            "{PALEGOLD}7",
-            `{PALEGOLD}${formatCurrency(park.guests * 70)}`,
-            `{PALEGOLD}${formatCurrency(park.guests * 70)}`,
+            `${INFO_COLOUR}Guests`,
+            `${INFO_COLOUR}${park.guests}`,
+            `${INFO_COLOUR}7`,
+            `${INFO_COLOUR}${formatCurrency(park.guests * 70)}`,
+            `${INFO_COLOUR}${formatCurrency(park.guests * 70)}`,
           ],
         ]
       : [];

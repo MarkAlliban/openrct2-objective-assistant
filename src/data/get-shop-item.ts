@@ -1,3 +1,5 @@
+import { ERROR_COLOUR } from "../constants";
+
 export type TShopItem = {
   itemId: number;
   basePrice: number;
@@ -289,7 +291,7 @@ export function getShopItem(type: number): TShopItem {
     ? info[0]
     : {
         itemId: type,
-        name: "{RED}Unknown item " + type,
+        name: `${ERROR_COLOUR}Unknown item ${type}`,
         basePrice: 0,
         hotPrice: 0,
         coldPrice: 0,

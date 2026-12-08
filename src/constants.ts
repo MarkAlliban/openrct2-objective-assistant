@@ -1,46 +1,110 @@
-/*
-COLOUR IDs:
-0: Black							1: Gray							2: White							3: Dark purple
-4: Light purple				5: Bright purple		6: Dark blue					7: Light blue
-8: Icy blue						9: Dark water				10: Light water				11: Saturated green
-12: Dark green				13: Moss green			14: Bright green			15: Olive green
-16: Dark olive green	17: Bright yellow		18: Yellow						19: Dark yellow
-20: Light orange			21: Dark orange			22: Light brown				23: Saturated brown
-24: Dark brown				25: Salmon pink			26: Bordeaux red			27: Saturated red
-28: Bright red				29: Dark pink				30: Bright pink				31: Light pink
+enum COLOURS {
+  black = 0,
+  grey = 1,
+  white = 2,
+  darkPurple = 3,
+  lightPurple = 4,
+  brightpurple = 5,
+  darkBlue = 6,
+  LightBlue = 7,
+  icyBlue = 8,
+  darkWater = 9,
+  lightWater = 10,
+  saturatedGreen = 11,
+  darkGreen = 12,
+  mossGreen = 13,
+  brightGreen = 14,
+  oliveGreen = 15,
+  darkOliveGreen = 16,
+  brightYellow = 17,
+  yellow = 18,
+  darkYellow = 19,
+  lightOrange = 20,
+  darkOrange = 21,
+  lightBrown = 22,
+  saturatedBrown = 23,
+  darkBrown = 24,
+  salmonPink = 25,
+  bordeauxRed = 26,
+  saturatedRed = 27,
+  brightRed = 28,
+  darkPink = 29,
+  brightPink = 30,
+  lightPink = 31,
+  armyGreen = 32,
+  honeydew = 33,
+  tan = 34,
+  maroon = 35,
+  coralPink = 36,
+  forestGreen = 37,
+  chartreuse = 38,
+  hunterGreen = 39,
+  celadon = 40,
+  limeGreen = 41,
+  sepia = 42,
+  peach = 43,
+  periwinkle = 44,
+  viridian = 45,
+  seaformGreen = 46,
+  violet = 47,
+  lavender = 48,
+  pastelOrange = 49,
+  deepWater = 50,
+  pastelPink = 51,
+  umber = 52,
+  beige = 53,
+  invisible = 54,
+  void = 55,
+  gold = 56,
+  amber = 57,
+  amethyst = 58,
+  asparagus = 59,
+  brown = 60,
+  burntPink = 61,
+  cactus = 62,
+  caramel = 63,
+  copper = 64,
+  crimson = 65,
+  darkerWater = 66,
+  emerald = 67,
+  indigo = 68,
+  pesto = 69,
+  pineGreen = 70,
+  ruby = 71,
+  deepBlue = 72,
+  silver = 73,
+}
 
-COLOURS THAT CAN BE USED FOR TEXT eg. {RED}:
-BLACK					Black							#000
-GREY					Grey							#888
-WHITE					White							#fff
-RED						Red								#f00
-GREEN					Green							#0f0
-YELLOW				Yellow						#ff0
-TOPAZ					Orange						#FFB76B
-CELADON				Light green				#AFDBC3
-BABYBLUE			Light blue				#8FD3F3
-PALELAVENDER	Light purple			#D7C3F3
-PALEGOLD			Dirty yellow			#DBC787
-LIGHTPINK			Pink							#FFBFBF
-PEARLAQUA			Light bluish			#83CFCF
-PALESILVER		Grey-yellow				#CFC3AB
-
-TEXT STYLES:
-NEWLINE
-NEWLINE_SMALLER
-TINYFONT
-MEDIUMFONT
-SMALLFONT
-OUTLINE
-OUTLINE_OFF
-*/
+enum TEXT_STYLES {
+  black = "BLACK", // #000
+  grey = "GREY", // #888
+  white = "WHITE", // #fff
+  red = "RED", // #f00
+  green = "GREEN", // #0f0
+  yellow = "YELLOW", // #ff0
+  topaz = "TOPAZ", // #FFB76B
+  celedon = "CELADON", // #AFDBC3
+  babyBlue = "BABYBLUE", // #8FD3F3
+  paleLavender = "PALELAVENDAR", // #D7C3F3
+  paleGold = "PALEGOLD", // #DBC787
+  lightPink = "LIGHTPINK", // #FFBFBF
+  pearlAqua = "PEARLAQUA", // #83CFCF
+  paleSilver = "PALESILVER", // #CFC3AB
+  newLine = "NEWLINE",
+  newLineSmaller = "NEWLINE_SMALLER",
+  tinyFont = "TINYFONT",
+  mediumFont = "MEDIUMFONT",
+  smallFont = "SMALLFONT",
+  outline = "OUTLINE",
+  outlineOff = "OUTLINE_OFF",
+}
 
 export const TITLE = "Objective Assistant";
 export const WINDOW_WIDTH = 410;
 export const WINDOW_HEIGHT = 355;
 export const WINDOW_HEIGHT_MIN = 150;
-export const BACKGROUND_COLOUR = 3;
-export const FOREGROUND_COLOUR = 4;
+export const BACKGROUND_COLOUR = COLOURS.darkPurple;
+export const FOREGROUND_COLOUR = COLOURS.lightPurple;
 
 export const TICKS_PER_SECOND = 40;
 export const TICKS_PER_MONTH = 65536;
@@ -59,11 +123,14 @@ export const SAVED_DATA = {
   parkEntranceStrategy: "park-entrance-strategy",
 };
 
-export const SUCCESS_COLOUR = "{GREEN}";
-export const ERROR_COLOUR = "{RED}";
-export const WARNING_COLOUR = "{TOPAZ}";
-export const INFO_COLOUR = "{PALEGOLD}";
-export const READABLE_ERROR_COLOUR = "{LIGHTPINK}";
+export const SUCCESS_COLOUR = `{${TEXT_STYLES.green}}`;
+export const ERROR_COLOUR = `{${TEXT_STYLES.red}}`;
+export const WARNING_COLOUR = `{${TEXT_STYLES.topaz}}`;
+export const INFO_COLOUR = `{${TEXT_STYLES.paleGold}}`;
+export const READABLE_ERROR_COLOUR = `{${TEXT_STYLES.lightPink}}`;
+export const DISABLED_COLOUR = `{${TEXT_STYLES.grey}}`;
+export const TEXT_COLOUR = `{${TEXT_STYLES.white}}`;
+export const COLUMN_HEADER_COLOUR = `{${TEXT_STYLES.black}}`;
 export const UI_VALUE_WIDTH = 100;
 export const UI_VALUE_HEIGHT = 12;
 export const UI_LINE_LENGTH = 40;
@@ -71,7 +138,12 @@ export const WARNING_DAYS = 31;
 
 export const RIDE_LIFECYCLE_NOT_CUSTOM_DESIGN = 1 << 18;
 export const TRACK_DESIGN_FLAG = 1 << 5;
-export const DAZZLING_COLOURS = [5, 14, 20, 30];
+export const DAZZLING_COLOURS = [
+  COLOURS.brightpurple,
+  COLOURS.brightGreen,
+  COLOURS.lightOrange,
+  COLOURS.brightPink,
+];
 
 // This plugin works with OpenRCT2 0.5.0 or higher, which is when the new JS engine was introduced.
 // However, some bugs are fixed and features are introduced in later versions. We need to track those that affect us:
@@ -84,7 +156,7 @@ export const API_VERSION_RIDE_POPULARITY_FIX = 127; // ride.popularity didn't ex
 export const API_VERSION_STAFF_FIX = 116; // "Best staff" award didn't require 1 of each staff type. Fixed in 0.5.4: https://github.com/OpenRCT2/OpenRCT2/pull/26843
 export const API_VERSION_FLYING_RC_FIX = 113; // Flying rollercoaster didn't negate "Number of drops" stat requirement when inversion is present. Fixed in 0.5.1: https://github.com/OpenRCT2/OpenRCT2/pull/26420
 // API VERSIONS:
-//	0.5.8		128
+//	0.5.8		127
 //	0.5.7		124
 //	0.5.6		124
 //	0.5.5		122

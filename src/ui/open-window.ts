@@ -18,7 +18,7 @@ const UPDATE_TICKS = 5;
 let window: Window | undefined;
 export const openWindow = (objectiveAssistant: TObjectiveAssistant) => {
   // Only allow one window to be open at a time
-	if(typeof window !== 'undefined') return;
+  if (typeof window !== "undefined") return;
 
   // Closure of the ride ID's to make the ride lists clickable
   let dataRideIDs: number[] = [];
