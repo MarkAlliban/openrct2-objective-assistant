@@ -150,6 +150,7 @@ export const DAZZLING_COLOURS = [
 //	- "Guests in the last 5 minutes" is a ride stat that is not exposed, and quite data intensive to calculate
 //	- For stat requirements, number of inversions isn't exposed (we scan track instead but it isn't reliable)
 //	- For stat requirements, underground percent is not exposed (we scan track instead but it isn't reliable)
+export const API_VERSION_CUSTOMER_HISTORY = 128; // ride.customerHistory introduced in 0.5.8: https://github.com/OpenRCT2/OpenRCT2/pull/27497
 export const API_VERSION_SECTION_LENGTH_FIX = 127; // ride.station[x].segmentLength didn't exist. Fixed in 0.5.7: https://github.com/OpenRCT2/OpenRCT2/pull/27298
 export const API_VERSION_RIDE_POPULARITY_FIX = 127; // ride.popularity didn't exist. Fixed in 0.5.7: https://github.com/OpenRCT2/OpenRCT2/pull/27291
 export const API_VERSION_STAFF_FIX = 116; // "Best staff" award didn't require 1 of each staff type. Fixed in 0.5.4: https://github.com/OpenRCT2/OpenRCT2/pull/26843

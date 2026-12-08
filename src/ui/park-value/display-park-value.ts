@@ -48,10 +48,17 @@ export const displayParkValue = (
         ]
       : [];
 
+  const parkValue =
+    10 *
+      rides.reduce(
+        (a: number, ride) => a + (ride.finances?.valueCalculated || 0),
+        0,
+      ) +
+    park.guests * 70;
   // Update park value widget
   const text = objective.parkValue
-    ? `${park.value >= objective.parkValue ? SUCCESS_COLOUR : ""}${formatCurrency(park.value)} / ${formatCurrency(objective.parkValue)}`
-    : `${formatCurrency(park.value)}`;
+    ? `${parkValue >= objective.parkValue ? SUCCESS_COLOUR : ""}${formatCurrency(parkValue)} / ${formatCurrency(objective.parkValue)}`
+    : `${formatCurrency(parkValue)}`;
   updateWidget(window, "textParkValue", text);
 
   // Update time limit indicator

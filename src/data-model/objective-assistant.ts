@@ -1,7 +1,14 @@
 import { ridesSetAllPrices } from "../actions/rides-set-all-prices";
-import { setParkEntrance, TParkEntranceFee } from "../actions/set-park-entrance";
+import {
+  setParkEntrance,
+  TParkEntranceFee,
+} from "../actions/set-park-entrance";
 import { shopsSetAllPrices } from "../actions/shops-set-all-prices";
-import { SAVED_DATA, UI_LINE_LENGTH } from "../constants";
+import {
+  API_VERSION_CUSTOMER_HISTORY,
+  SAVED_DATA,
+  UI_LINE_LENGTH,
+} from "../constants";
 import { readValue } from "../helpers/storage";
 import { updateParkEntranceFee } from "./entrance-fee/update-park-entrance-fee";
 import { eventRideCreate, eventRideDemolish } from "./events/ride-events";
@@ -64,7 +71,9 @@ export class ObjectiveAssistant {
       // Update guest counts and thoughts
       if (date.ticksElapsed >= this.lastUpdatedGuestCount + GUEST_COUNT_TICKS) {
         this.lastUpdatedGuestCount = date.ticksElapsed;
-        this.guestCount = updateGuestCount(this.guestCount, this.startTicks);
+        if (context.apiVersion < API_VERSION_CUSTOMER_HISTORY) {
+          this.guestCount = updateGuestCount(this.guestCount, this.startTicks);
+        }
         this.guestThoughts = updateGuestThoughts();
       }
 
