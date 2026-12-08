@@ -19,9 +19,9 @@ export const rideExtend = (
 
   // Whether the ride has its stats calculated or not
   const tested =
-    (ride.excitement || -1) > -1 &&
-    (ride.intensity || -1) > -1 &&
-    (ride.nausea || -1) > -1;
+    (ride.excitement ?? -1) > -1 &&
+    (ride.intensity ?? -1) > -1 &&
+    (ride.nausea ?? -1) > -1;
 
   // For rollercoaster building objectives, check if it meets them
   const buildingObjective = checkBuildingObjective(objective, ride);
