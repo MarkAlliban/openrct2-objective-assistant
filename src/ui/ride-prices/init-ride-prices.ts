@@ -1,6 +1,11 @@
 import { ridesSetAllPrices } from "../../actions/rides-set-all-prices";
 import { readValue, saveValue } from "../../helpers/storage";
-import { ICONS, SAVED_DATA, UI_VALUE_HEIGHT } from "../../constants";
+import {
+  DISABLED_COLOUR,
+  ICONS,
+  SAVED_DATA,
+  UI_VALUE_HEIGHT,
+} from "../../constants";
 import { renderRidePriceTable } from "./render-ride-price-table";
 import { TObjectiveAssistant } from "../../data-model/objective-assistant";
 import { setParkEntrance } from "../../actions/set-park-entrance";
@@ -39,7 +44,7 @@ export const initRidePrices = (
       y: 50,
       width: 100,
       height: UI_VALUE_HEIGHT,
-      text: `${objectiveAssistant.parkProperties.canSetRidePrices ? '' : '{GREY}'}Auto prices`,
+      text: `${objectiveAssistant.parkProperties.canSetRidePrices ? "" : DISABLED_COLOUR}Auto prices`,
       isChecked: automatePrices,
       onChange: (e: boolean) =>
         saveValue(SAVED_DATA.automatePrices, e ? "1" : ""),
@@ -86,7 +91,7 @@ export const initRidePrices = (
       y: 50,
       width: 120,
       height: UI_VALUE_HEIGHT,
-      text: `${objectiveAssistant.parkProperties.canSetParkEntrance ? '' : '{GREY}'}Auto park entrance`,
+      text: `${objectiveAssistant.parkProperties.canSetParkEntrance ? "" : DISABLED_COLOUR}Auto park entrance`,
       isChecked: automateParkEntrance,
       onChange: (e: boolean) =>
         saveValue(SAVED_DATA.automateParkEntrance, e ? "1" : ""),

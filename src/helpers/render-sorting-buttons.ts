@@ -1,4 +1,4 @@
-import { UI_VALUE_HEIGHT } from "../constants";
+import { COLUMN_HEADER_COLOUR, UI_VALUE_HEIGHT } from "../constants";
 import { TObjectiveAssistant } from "../data-model/objective-assistant";
 
 export type TTableColumn = {
@@ -23,7 +23,7 @@ export const renderSortingButtons = (
           y,
           width: (col.width || 0) - 1,
           height: UI_VALUE_HEIGHT,
-          text: `{BLACK}${col.header}`,
+          text: `${COLUMN_HEADER_COLOUR}${col.header}`,
           onClick: () =>
             objectiveASsistant.setSortBy(
               col.header,
@@ -39,7 +39,7 @@ export const renderSortingButtons = (
           y,
           width: (col.width || 0) - 1,
           height: UI_VALUE_HEIGHT,
-          text: `{BLACK}${col.header}`,
+          text: `${COLUMN_HEADER_COLOUR}${col.header}`,
           alignment: "centred",
         };
   });

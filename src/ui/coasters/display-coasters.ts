@@ -1,4 +1,4 @@
-import { SUCCESS_COLOUR } from "../../constants";
+import { SUCCESS_COLOUR, TEXT_COLOUR } from "../../constants";
 import { TObjectiveTarget } from "../../data-model/objective";
 import {
   updateTimeData,
@@ -31,9 +31,9 @@ const getCoasterText = (
   rides: TRideExtended[],
 ) => {
   if (objective.rollercoastersToComplete)
-    return `${completed.length >= objective.rollercoastersToComplete.length ? SUCCESS_COLOUR : ""}${completed.length}{WHITE} / ${objective.rollercoasters}`;
+    return `${completed.length >= objective.rollercoastersToComplete.length ? SUCCESS_COLOUR : ""}${completed.length}${TEXT_COLOUR} / ${objective.rollercoasters}`;
   else if (objective.rollercoasters)
-    return `${uniqueTypes.length >= objective.rollercoasters ? SUCCESS_COLOUR : ""}${uniqueTypes.length}{WHITE} / ${objective.rollercoasters}`;
+    return `${uniqueTypes.length >= objective.rollercoasters ? SUCCESS_COLOUR : ""}${uniqueTypes.length}${TEXT_COLOUR} / ${objective.rollercoasters}`;
   else return `${rides.length}`;
 };
 

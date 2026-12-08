@@ -1,5 +1,6 @@
 import {
   API_VERSION_SECTION_LENGTH_FIX,
+  INFO_COLOUR,
   SUCCESS_COLOUR,
 } from "../../constants";
 import { getRideName, getTypeName } from "../../helpers/list-elements";
@@ -111,18 +112,18 @@ export const displayGuests = (
   const stallsRow = stallCount
     ? [
         [
-          "{PALEGOLD}Stalls",
-          `{PALEGOLD}x${stallCount}`,
-          `{PALEGOLD}${stallBonus}`,
+          `${INFO_COLOUR}Stalls`,
+          `${INFO_COLOUR}x${stallCount}`,
+          `${INFO_COLOUR}${stallBonus}`,
         ],
       ]
     : [];
   const facilitiesRow = facilityCount
     ? [
         [
-          "{PALEGOLD}Facilities",
-          `{PALEGOLD}x${facilityCount}`,
-          `{PALEGOLD}${facilityBonus}`,
+          `${INFO_COLOUR}Facilities`,
+          `${INFO_COLOUR}x${facilityCount}`,
+          `${INFO_COLOUR}${facilityBonus}`,
         ],
       ]
     : [];

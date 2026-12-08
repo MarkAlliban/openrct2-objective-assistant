@@ -75,32 +75,29 @@ enum COLOURS {
   silver = 73,
 }
 
-/*
-COLOURS THAT CAN BE USED FOR TEXT eg. {RED}:
-BLACK					#000
-GREY					#888
-WHITE					#fff
-RED						#f00
-GREEN					#0f0
-YELLOW				#ff0
-TOPAZ					#FFB76B
-CELADON				#AFDBC3
-BABYBLUE			#8FD3F3
-PALELAVENDER	#D7C3F3
-PALEGOLD			#DBC787
-LIGHTPINK			#FFBFBF
-PEARLAQUA			#83CFCF
-PALESILVER		#CFC3AB
-
-TEXT STYLES:
-NEWLINE
-NEWLINE_SMALLER
-TINYFONT
-MEDIUMFONT
-SMALLFONT
-OUTLINE
-OUTLINE_OFF
-*/
+enum TEXT_STYLES {
+  black = "BLACK", // #000
+  grey = "GREY", // #888
+  white = "WHITE", // #fff
+  red = "RED", // #f00
+  green = "GREEN", // #0f0
+  yellow = "YELLOW", // #ff0
+  topaz = "TOPAZ", // #FFB76B
+  celedon = "CELADON", // #AFDBC3
+  babyBlue = "BABYBLUE", // #8FD3F3
+  paleLavender = "PALELAVENDAR", // #D7C3F3
+  paleGold = "PALEGOLD", // #DBC787
+  lightPink = "LIGHTPINK", // #FFBFBF
+  pearlAqua = "PEARLAQUA", // #83CFCF
+  paleSilver = "PALESILVER", // #CFC3AB
+  newLine = "NEWLINE",
+  newLineSmaller = "NEWLINE_SMALLER",
+  tinyFont = "TINYFONT",
+  mediumFont = "MEDIUMFONT",
+  smallFont = "SMALLFONT",
+  outline = "OUTLINE",
+  outlineOff = "OUTLINE_OFF",
+}
 
 export const TITLE = "Objective Assistant";
 export const WINDOW_WIDTH = 410;
@@ -126,11 +123,14 @@ export const SAVED_DATA = {
   parkEntranceStrategy: "park-entrance-strategy",
 };
 
-export const SUCCESS_COLOUR = "{GREEN}";
-export const ERROR_COLOUR = "{RED}";
-export const WARNING_COLOUR = "{TOPAZ}";
-export const INFO_COLOUR = "{PALEGOLD}";
-export const READABLE_ERROR_COLOUR = "{LIGHTPINK}";
+export const SUCCESS_COLOUR = `{${TEXT_STYLES.green}}`;
+export const ERROR_COLOUR = `{${TEXT_STYLES.red}}`;
+export const WARNING_COLOUR = `{${TEXT_STYLES.topaz}}`;
+export const INFO_COLOUR = `{${TEXT_STYLES.paleGold}}`;
+export const READABLE_ERROR_COLOUR = `{${TEXT_STYLES.lightPink}}`;
+export const DISABLED_COLOUR = `{${TEXT_STYLES.grey}}`;
+export const TEXT_COLOUR = `{${TEXT_STYLES.white}}`;
+export const COLUMN_HEADER_COLOUR = `{${TEXT_STYLES.black}}`;
 export const UI_VALUE_WIDTH = 100;
 export const UI_VALUE_HEIGHT = 12;
 export const UI_LINE_LENGTH = 40;
