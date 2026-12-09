@@ -99,21 +99,25 @@ enum TEXT_STYLES {
   outlineOff = "OUTLINE_OFF",
 }
 
+// Plugin configuration
 export const TITLE = "Objective Assistant";
 export const WINDOW_WIDTH = 410;
 export const WINDOW_HEIGHT = 355;
 export const WINDOW_HEIGHT_MIN = 150;
 export const BACKGROUND_COLOUR = COLOURS.darkPurple;
 export const FOREGROUND_COLOUR = COLOURS.lightPurple;
-
-export const TICKS_PER_SECOND = 40;
-export const TICKS_PER_MONTH = 16384;
-export const TICKS_PER_YEAR = TICKS_PER_MONTH * 8;
-export const MONTH_DAYS = [31, 30, 31, 30, 31, 31, 30, 31];
-export const DAYS_PER_YEAR = MONTH_DAYS.reduce((a, m) => a + m, 0);
-export const TEMP_COLD = 12;
-export const TEMP_HOT = 21;
-
+export const UI_VALUE_WIDTH = 100;
+export const UI_VALUE_HEIGHT = 12;
+export const UI_LINE_LENGTH = 40;
+export const WARNING_DAYS = 31;
+export const SUCCESS_COLOUR = `{${TEXT_STYLES.green}}`;
+export const ERROR_COLOUR = `{${TEXT_STYLES.red}}`;
+export const WARNING_COLOUR = `{${TEXT_STYLES.topaz}}`;
+export const INFO_COLOUR = `{${TEXT_STYLES.paleGold}}`;
+export const READABLE_ERROR_COLOUR = `{${TEXT_STYLES.lightPink}}`;
+export const DISABLED_COLOUR = `{${TEXT_STYLES.grey}}`;
+export const TEXT_COLOUR = `{${TEXT_STYLES.white}}`;
+export const COLUMN_HEADER_COLOUR = `{${TEXT_STYLES.black}}`;
 export const SAVED_DATA = {
   automatePrices: "automate-prices",
   pricingStrategy: "pricing-strategy",
@@ -123,19 +127,14 @@ export const SAVED_DATA = {
   parkEntranceStrategy: "park-entrance-strategy",
 };
 
-export const SUCCESS_COLOUR = `{${TEXT_STYLES.green}}`;
-export const ERROR_COLOUR = `{${TEXT_STYLES.red}}`;
-export const WARNING_COLOUR = `{${TEXT_STYLES.topaz}}`;
-export const INFO_COLOUR = `{${TEXT_STYLES.paleGold}}`;
-export const READABLE_ERROR_COLOUR = `{${TEXT_STYLES.lightPink}}`;
-export const DISABLED_COLOUR = `{${TEXT_STYLES.grey}}`;
-export const TEXT_COLOUR = `{${TEXT_STYLES.white}}`;
-export const COLUMN_HEADER_COLOUR = `{${TEXT_STYLES.black}}`;
-export const UI_VALUE_WIDTH = 100;
-export const UI_VALUE_HEIGHT = 12;
-export const UI_LINE_LENGTH = 40;
-export const WARNING_DAYS = 31;
-
+// Fixed constants based on game
+export const TICKS_PER_SECOND = 40;
+export const TICKS_PER_MONTH = 16384;
+export const TICKS_PER_YEAR = TICKS_PER_MONTH * 8;
+export const MONTH_DAYS = [31, 30, 31, 30, 31, 31, 30, 31];
+export const DAYS_PER_YEAR = MONTH_DAYS.reduce((a, m) => a + m, 0);
+export const TEMP_COLD = 12;
+export const TEMP_HOT = 21;
 export const RIDE_LIFECYCLE_NOT_CUSTOM_DESIGN = 1 << 18;
 export const TRACK_DESIGN_FLAG = 1 << 5;
 export const DAZZLING_COLOURS = [
@@ -155,6 +154,7 @@ export const API_VERSION_SECTION_LENGTH_FIX = 127; // ride.station[x].segmentLen
 export const API_VERSION_RIDE_POPULARITY_FIX = 127; // ride.popularity didn't exist. Fixed in 0.5.7: https://github.com/OpenRCT2/OpenRCT2/pull/27291
 export const API_VERSION_STAFF_FIX = 116; // "Best staff" award didn't require 1 of each staff type. Fixed in 0.5.4: https://github.com/OpenRCT2/OpenRCT2/pull/26843
 export const API_VERSION_FLYING_RC_FIX = 113; // Flying rollercoaster didn't negate "Number of drops" stat requirement when inversion is present. Fixed in 0.5.1: https://github.com/OpenRCT2/OpenRCT2/pull/26420
+export const API_VERSION_MINIMUM = 111;
 // API VERSIONS:
 //	0.5.8		127
 //	0.5.7		124

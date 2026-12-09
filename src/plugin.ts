@@ -1,5 +1,5 @@
 import { startup } from "./startup";
-import { TITLE } from "./constants";
+import { API_VERSION_MINIMUM, TITLE } from "./constants";
 
 registerPlugin({
   name: TITLE,
@@ -7,7 +7,7 @@ registerPlugin({
   authors: ["Mark Alliban"],
   type: "local",
   licence: "MIT",
-  targetApiVersion: 111,
-  minApiVersion: 111,
+  targetApiVersion: API_VERSION_MINIMUM,
+  minApiVersion: API_VERSION_MINIMUM,
   main: startup,
 });
