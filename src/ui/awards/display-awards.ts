@@ -257,15 +257,16 @@ export const displayAwards = (
 
   // Most disappointing: more than half of the rides have popularity <= 6 and park rating <= 650
   const disappointingExclusions = getExclusions("mostDisappointing");
+  const disappointingTarget =
+    rides.length === 0 ? 0 : Math.floor(rides.length / 2) || 1;
   const mostDisappointing: TAwardQualification = {
     eligible:
       park.rating <= 650 &&
-      disappointingRides > 0 &&
-      disappointingRides >= rides.length / 2 &&
+      disappointingRides >= disappointingTarget &&
       !disappointingExclusions.excluded,
     requirements: [
       `${park.rating <= 650 ? SUCCESS_COLOUR : ERROR_COLOUR}${park.rating} / 650`,
-      `${disappointingRides > 0 && disappointingRides >= rides.length / 2 ? SUCCESS_COLOUR : ERROR_COLOUR}${disappointingRides} / ${Math.floor(rides.length / 2)}`,
+      `${disappointingRides >= disappointingTarget ? SUCCESS_COLOUR : ERROR_COLOUR}${disappointingRides} / ${disappointingTarget}`,
     ],
     exclusions: disappointingExclusions.list,
   };

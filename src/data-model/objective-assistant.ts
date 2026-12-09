@@ -64,6 +64,7 @@ export class ObjectiveAssistant {
     this.parkProperties = initParkProperties();
     this.objective = initObjective(UI_LINE_LENGTH);
     this.parkEntranceFee = updateParkEntranceFee();
+    this.updateAllRideData();
 
     // Actions that happen automatically
     context.subscribe("interval.tick", () => {
