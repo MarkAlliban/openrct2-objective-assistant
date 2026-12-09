@@ -42,7 +42,6 @@ export class ObjectiveAssistant {
   private lastUpdatedGuestCount = 0;
   private lastUpdatedPrices = 0;
   private lastUpdatedRides = 0;
-  // BUG / missing feature: guestCount is only necessary for calculating the ride's value. If the API would give us the "number of guests in the last 5 minutes" then we could remove this, and the complex calculations and large data storage necessary for it.
   private guestCount: TGuestCount[] = [];
 
   parkProperties: TParkProperties;

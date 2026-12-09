@@ -73,10 +73,10 @@ Since this plugin does quite a lot, it has been affected by various bugs in Open
 * Before 0.5.7: a ride's popularity wasn't exposed to the plugin API. We used satisfaction to determine eligibility for "Most disappointing park" instead.
 * Before 0.5.7: a multi-station ride's segment lengths weren't exposed to the plugin API. This is used for ride length stat requirement, and soft guest cap with "harder guest generation". We tried to calculate the first segment length by scanning the track.
 * Before 0.5.7: in scenarios with the objective to build rollercoasters above a certain length, the length requirement wasn't exposed to the plugin API. We hard-code it for official scenarios, but for custom ones we can't read it.
+* Before 0.5.9: each ride's value (and its contribution to park value) is based on the number of riders in the last 5 minutes. This isn't exposed by the plugin API. We try our best to maintain it ourselves but it can be inaccurate.
 * Still present: a ride's number of inversions isn't exposed to the plugin API. We try to calculate it ourselves by scanning the track, which can be inaccurate if the train doesn't make it through the inversion.
 * Still present: a ride's underground percentage isn't exposed to the plugin API. We try to calculate it ourselves by scanning the track, which can be inaccurate, especially if the ride does multiple laps (eg. Go Karts).
 * Still present: some ride types have stat requirements for having special elements (eg. water coaster must have at least 1 water piece). This is not exposed to the API. We try to calculate it ourselves by scanning the track.
-* Still present: each ride's value (and its contribution to park value) is based on the number of riders in the last 5 minutes. This isn't exposed by the plugin API. We try our best to maintain it ourselves but it can be inaccurate.
 
 
 ## How to use

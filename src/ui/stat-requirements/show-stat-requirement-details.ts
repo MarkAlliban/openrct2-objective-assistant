@@ -1,4 +1,5 @@
 import {
+  API_VERSION_SECTION_LENGTH_FIX,
   ICONS,
   INFO_COLOUR,
   READABLE_ERROR_COLOUR,
@@ -79,7 +80,7 @@ export const showStatRequirementDetails = (
 
       if (actual !== undefined) {
         textWrapped.push(
-          `${tested ? (units[type] ? units[type](actual) : actual) : "?"} (target ${units[type] ? units[type](required) : required})${overridden ? " *" : ""}`,
+          `${tested ? (units[type] ? units[type](actual) : actual) : "?"} (${typeof required === "string" ? "" : "target "}${units[type] ? units[type](required) : required})${overridden ? " *" : ""}`,
         );
       }
     }
@@ -110,13 +111,18 @@ export const showStatRequirementDetails = (
     if (buttonWidget.y !== imageY) buttonWidget.y = imageY;
   }
 
-  // Show length bug note
+  // Show length note
   updateWidget(
     window,
     "lengthNote",
     null,
     !!(
-      ride.ride.stations.filter((station) => station.length > 0).length > 1 &&
+      ride.ride.stations.filter(
+        (station) =>
+          station.length > 0 &&
+          (context.apiVersion < API_VERSION_SECTION_LENGTH_FIX ||
+            station.segmentLength > 0),
+      ).length > 1 &&
       ride.statRequirementResults.find((req) => req.type === "rideLength")
     ),
   );
