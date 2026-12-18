@@ -6,6 +6,7 @@ import { setRidePrice } from "./rides-set-all-prices";
 
 export const shopsSetAllPrices = (rides: TRideExtended[]) => {
   const strategy = getShopStrategy();
+  const photoPrice = getPhotoPrice(strategy);
   rides
     .filter((ride) => ["stall", "facility"].includes(ride.ride.classification))
     .forEach((ride) => {
@@ -18,7 +19,11 @@ export const shopsSetAllPrices = (rides: TRideExtended[]) => {
         strategy.foodBuy,
         strategy.merchBuy,
       );
-      if (recommendedPrice !== null && recommendedPrice !== undefined) {
+      if (
+        recommendedPrice !== null &&
+        recommendedPrice !== undefined &&
+        ride.ride.price[0] !== recommendedPrice * 10
+      ) {
         setRidePrice(ride.ride.id, recommendedPrice * 10, true);
       }
 
@@ -33,7 +38,8 @@ export const shopsSetAllPrices = (rides: TRideExtended[]) => {
       );
       if (
         recommendedPriceSecondary !== null &&
-        recommendedPriceSecondary !== undefined
+        recommendedPriceSecondary !== undefined &&
+        ride.ride.price[1] !== recommendedPriceSecondary * 10
       ) {
         setRidePrice(ride.ride.id, recommendedPriceSecondary * 10, false);
       }
@@ -45,6 +51,8 @@ export const shopsSetAllPrices = (rides: TRideExtended[]) => {
         ride.ride.classification === "ride" && ride.ride.price.length > 1,
     )
     .forEach((ride: TRideExtended) => {
-      setRidePrice(ride.ride.id, getPhotoPrice(strategy) * 10, false);
+      if (ride.ride.price[1] !== photoPrice * 10) {
+        setRidePrice(ride.ride.id, photoPrice * 10, false);
+      }
     });
 };
