@@ -63,6 +63,8 @@ export class ObjectiveAssistant {
     // These values never change during the scenario
     this.parkProperties = initParkProperties();
     this.objective = initObjective(UI_LINE_LENGTH);
+    this.guestCount = updateGuestCount(this.guestCount, this.startTicks);
+    this.guestThoughts = updateGuestThoughts();
     this.parkEntranceFee = updateParkEntranceFee();
     this.updateAllRideData();
 
