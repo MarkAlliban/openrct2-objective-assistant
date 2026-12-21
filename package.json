@@ -1,5 +1,5 @@
 {
-  "name": "openrct2-ogjective-assistant",
+  "name": "openrct2-objective-assistant",
   "version": "1.0.0",
   "type": "module",
   "license": "MIT",
@@ -7,7 +7,7 @@
     "start": "nodemon --watch ./src --ext js,ts --exec \"npm run build:dev\"",
     "build": "rollup --config rollup.config.js --environment BUILD:production",
     "build:dev": "rollup --config rollup.config.js",
-    "prestart": "copy scripts\\pre-commit .git\\hooks\\"
+    "prestart": "node -e \"const fs=require('fs');fs.copyFileSync('scripts/pre-commit','.git/hooks/pre-commit')\""
   },
   "devDependencies": {
     "@openrct2/types": "^0.5.6",
