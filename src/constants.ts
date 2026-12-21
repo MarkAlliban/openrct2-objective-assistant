@@ -4,7 +4,7 @@ enum COLOURS {
   white = 2,
   darkPurple = 3,
   lightPurple = 4,
-  brightpurple = 5,
+  brightPurple = 5,
   darkBlue = 6,
   LightBlue = 7,
   icyBlue = 8,
@@ -45,7 +45,7 @@ enum COLOURS {
   peach = 43,
   periwinkle = 44,
   viridian = 45,
-  seaformGreen = 46,
+  seafoamGreen = 46,
   violet = 47,
   lavender = 48,
   pastelOrange = 49,
@@ -83,9 +83,9 @@ enum TEXT_STYLES {
   green = "GREEN", // #0f0
   yellow = "YELLOW", // #ff0
   topaz = "TOPAZ", // #FFB76B
-  celedon = "CELADON", // #AFDBC3
+  celadon = "CELADON", // #AFDBC3
   babyBlue = "BABYBLUE", // #8FD3F3
-  paleLavender = "PALELAVENDAR", // #D7C3F3
+  paleLavender = "PALELAVENDER", // #D7C3F3
   paleGold = "PALEGOLD", // #DBC787
   lightPink = "LIGHTPINK", // #FFBFBF
   pearlAqua = "PEARLAQUA", // #83CFCF
@@ -138,7 +138,7 @@ export const TEMP_HOT = 21;
 export const RIDE_LIFECYCLE_NOT_CUSTOM_DESIGN = 1 << 18;
 export const TRACK_DESIGN_FLAG = 1 << 5;
 export const DAZZLING_COLOURS = [
-  COLOURS.brightpurple,
+  COLOURS.brightPurple,
   COLOURS.brightGreen,
   COLOURS.lightOrange,
   COLOURS.brightPink,
