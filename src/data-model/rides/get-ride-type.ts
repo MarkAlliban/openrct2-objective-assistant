@@ -358,7 +358,7 @@ const rideDataTable: { type: number; data: TRideTypeData }[] = [
       bonusValue: 55,
       identifier: "go_karts",
       statRequirements: {
-        maxUnderground: 25,
+        maxUnderground: 75,
       },
     },
   },
