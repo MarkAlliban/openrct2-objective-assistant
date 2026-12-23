@@ -28,6 +28,10 @@ export const checkRidePrices = (
   ];
 
   // Initial value calculated from excitement, intensity and nausea values
+  const {
+    ratingsMultipliers: [excitement = 0, intensity = 0, nausea = 0],
+    bonusValue,
+  } = typeData;
   let value =
     ride.excitement !== null &&
     ride.intensity !== null &&
@@ -38,18 +42,14 @@ export const checkRidePrices = (
     ride.excitement !== -1 &&
     ride.intensity !== -1 &&
     ride.nausea !== -1
-      ? Math.floor(
-          (ride.excitement * (typeData.ratingsMultipliers[0] || 0)) / 1024,
-        ) +
-        Math.floor(
-          (ride.intensity * (typeData.ratingsMultipliers[1] || 0)) / 1024,
-        ) +
-        Math.floor((ride.nausea * (typeData.ratingsMultipliers[2] || 0)) / 1024)
+      ? Math.floor((ride.excitement * excitement) / 1024) +
+        Math.floor((ride.intensity * intensity) / 1024) +
+        Math.floor((ride.nausea * nausea) / 1024)
       : null;
 
   // Get the ride value
-	const baseValue = ride.value * typeData.bonusValue * 4;
-  const valueCalculated = getRideValue(ride, guestCount || 0, typeData.bonusValue);
+  const baseValue = ride.value * bonusValue * 4;
+  const valueCalculated = getRideValue(ride, guestCount || 0, bonusValue);
 
   // Adjust for age, and reduce by 25% if there are multiple rides of the same type
   let agedValues = value
@@ -71,7 +71,7 @@ export const checkRidePrices = (
     value,
     agedValues,
     maxPrices: agedValues.map((value) => (value !== null ? value * 2 : null)),
-		valueCalculated,
-		baseValue
+    valueCalculated,
+    baseValue,
   };
 };
