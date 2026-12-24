@@ -51,8 +51,8 @@ export const getExtendedRides = (
 ) => {
   // Build an array of duplicate types
   const duplicateRideTypes = Object.entries(
-    map.rides.reduce<Partial<Record<Ride["type"], number>>>((acc, { type }) => {
-      acc[type] = (acc[type] ?? 0) + 1;
+    map.rides.reduce<Partial<Record<RideObject["index"], number>>>((acc, { object: {index} }) => {
+      acc[index] = (acc[index] ?? 0) + 1;
       return acc;
     }, {}),
   )
@@ -65,9 +65,9 @@ export const getExtendedRides = (
 
   // Find dupliate types for coaster-building objectives
   Object.values(
-    rides.reduce<Record<string, TRideExtended[]>>((acc, ride) => {
+    rides.reduce<Record<RideObject["index"], TRideExtended[]>>((acc, ride) => {
       if (ride.buildingObjective?.meetsRequirements) {
-        (acc[ride.ride.type] ??= []).push(ride);
+        (acc[ride.ride.object.index] ??= []).push(ride);
       }
       return acc;
     }, {}),

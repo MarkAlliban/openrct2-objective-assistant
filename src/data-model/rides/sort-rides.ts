@@ -7,17 +7,16 @@ export type TSortTable = {
 
 export const sortRides = (rides: TRideExtended[], sortBy: TSortTable) => {
   return rides.sort((a, b) => {
+    const { typeData: typeDataA } = a;
+    const { typeData: typeDataB } = b;
     if (sortBy.key === "Ride")
       return a.ride.name > b.ride.name ? sortBy.direction : -sortBy.direction;
-    if (sortBy.key === "Type" && a.typeData.name !== b.typeData.name)
-      return (a.typeData.name || "") > (b.typeData.name || "")
+    if (sortBy.key === "Type" && typeDataA.name !== typeDataB.name)
+      return (typeDataA.name || "") > (typeDataB.name || "")
         ? sortBy.direction
         : -sortBy.direction;
-    if (
-      sortBy.key === "Bonus" &&
-      a.typeData.bonusValue !== b.typeData.bonusValue
-    )
-      return (a.typeData.bonusValue || 0) > (b.typeData.bonusValue || 0)
+    if (sortBy.key === "Bonus" && typeDataA.bonusValue !== typeDataB.bonusValue)
+      return (typeDataA.bonusValue || 0) > (typeDataB.bonusValue || 0)
         ? -sortBy.direction
         : sortBy.direction;
     if (
@@ -39,8 +38,7 @@ export const sortRides = (rides: TRideExtended[], sortBy: TSortTable) => {
       sortBy.key === "Base" &&
       a.finances?.baseValue !== b.finances?.baseValue
     )
-      return (a.finances?.baseValue || 0) >
-        (b.finances?.baseValue || 0)
+      return (a.finances?.baseValue || 0) > (b.finances?.baseValue || 0)
         ? -sortBy.direction
         : sortBy.direction;
     if (sortBy.key === "Exc" && a.ride.excitement !== b.ride.excitement)

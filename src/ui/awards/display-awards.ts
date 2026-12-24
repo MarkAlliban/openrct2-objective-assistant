@@ -55,20 +55,23 @@ export const displayAwards = (
       DAZZLING_COLOURS.includes(scheme.main),
     ),
   );
-  const coasters = openRides.filter(
-    (ride) => ride.typeData.category === "rollercoaster",
-  ).length;
-  const waterRides = openRides.filter(
-    (ride) => ride.typeData.category === "water",
-  ).length;
+  const coasters = openRides.filter((ride) => {
+    const { typeData } = ride;
+    return typeData.category === "rollercoaster";
+  }).length;
+  const waterRides = openRides.filter((ride) => {
+    const { typeData } = ride;
+    return typeData.category === "water";
+  }).length;
   const customRides = openRides.filter(
     (ride) =>
       (ride.ride.excitement || 0) >= 550 &&
       !(ride.ride.flags! & RIDE_LIFECYCLE_NOT_CUSTOM_DESIGN),
   ).length;
-  const gentleRides = openRides.filter(
-    (ride) => ride.typeData.category === "gentle",
-  ).length;
+  const gentleRides = openRides.filter((ride) => {
+    const { typeData } = ride;
+    return typeData.category === "gentle";
+  }).length;
   const foodStalls = allRides.filter(
     (ride) => ride.ride.type === 28 && ride.ride.status === "open",
   );

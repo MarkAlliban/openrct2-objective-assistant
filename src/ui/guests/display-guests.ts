@@ -28,17 +28,20 @@ export const displayGuests = (
   const { objective, rides } = objectiveAssistant;
 
   // Calculate soft guest cap
-  let softGuestCapPotential = rides.reduce(
-    (a: number, ride) => a + (ride.typeData.bonusValue || 0),
-    0,
-  );
-  let softGuestCapRealtime = rides.reduce(
-    (a: number, ride) =>
-      ride.ride.status === "open" && ride.breakdown === "none"
-        ? a + (ride.typeData.bonusValue || 0)
-        : a,
-    0,
-  );
+  let softGuestCapPotential = rides.reduce((a: number, ride) => {
+    const {
+      typeData: { bonusValue = 0 },
+    } = ride;
+    return a + bonusValue;
+  }, 0);
+  let softGuestCapRealtime = rides.reduce((a: number, ride) => {
+    const {
+      typeData: { bonusValue = 0 },
+    } = ride;
+    return ride.ride.status === "open" && ride.breakdown === "none"
+      ? a + bonusValue
+      : a;
+  }, 0);
   // Harder guest generation
   const harderWidget: LabelWidget = window.findWidget("labelHarder");
   if (park.getFlag("difficultGuestGeneration")) {
@@ -54,9 +57,12 @@ export const displayGuests = (
           : ride.ride.rideLength) || 0) >= 600 &&
         (ride.ride.excitement || 0) >= 600
       ) {
-        softGuestCapPotential += (ride.typeData.bonusValue || 0) * 2;
+        const {
+          typeData: { bonusValue = 0 },
+        } = ride;
+        softGuestCapPotential += bonusValue * 2;
         if (ride.ride.status === "open" && ride.breakdown === "none")
-          softGuestCapRealtime += (ride.typeData.bonusValue || 0) * 2;
+          softGuestCapRealtime += bonusValue * 2;
       }
     });
   } else if (harderWidget.isVisible) harderWidget.isVisible = false;
@@ -94,19 +100,23 @@ export const displayGuests = (
         facilityBonus: number;
       },
       ride: TRideExtended,
-    ) => ({
-      stallCount: a.stallCount + (ride.ride.classification === "stall" ? 1 : 0),
-      stallBonus:
-        a.stallBonus +
-        (ride.ride.classification === "stall" ? ride.typeData.bonusValue : 0),
-      facilityCount:
-        a.facilityCount + (ride.ride.classification === "facility" ? 1 : 0),
-      facilityBonus:
-        a.facilityBonus +
-        (ride.ride.classification === "facility"
-          ? ride.typeData.bonusValue
-          : 0),
-    }),
+    ) => {
+      const {
+        typeData: { bonusValue = 0 },
+      } = ride;
+      return {
+        stallCount:
+          a.stallCount + (ride.ride.classification === "stall" ? 1 : 0),
+        stallBonus:
+          a.stallBonus +
+          (ride.ride.classification === "stall" ? bonusValue : 0),
+        facilityCount:
+          a.facilityCount + (ride.ride.classification === "facility" ? 1 : 0),
+        facilityBonus:
+          a.facilityBonus +
+          (ride.ride.classification === "facility" ? bonusValue : 0),
+      };
+    },
     { stallCount: 0, stallBonus: 0, facilityCount: 0, facilityBonus: 0 },
   );
   const stallsRow = stallCount

@@ -77,22 +77,15 @@ export const displayObjective = (
   // Rollercoaster stats
   if (objective.rollercoasters) {
     const { rides } = objectiveAssistant;
-    const coasterTypes = rides
-      .filter(
-        (ride) =>
-          ride.typeData.category === "rollercoaster" &&
-          ride.buildingObjective?.meetsRequirements,
-      )
-      .map(
-        (ride) => ride.typeData.sameTypeAs || ride.typeData.name,
-      );
-    const uniqueTypes = coasterTypes.filter(
-      (t: string, i: number) => coasterTypes.indexOf(t) === i,
-    );
+    const uniqueCoasterTypes = new Set(
+      rides
+        .filter((ride) => ride.buildingObjective?.meetsRequirements)
+        .map((ride) => ride.ride.object.index),
+    ).size;
     updateWidget(
       window,
       "valueRollercoasters",
-      `${uniqueTypes.length} / ${objective.rollercoasters}`,
+      `${uniqueCoasterTypes} / ${objective.rollercoasters}`,
     );
   }
   if (objective.excitementTarget) {

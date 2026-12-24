@@ -15,10 +15,13 @@ import { TObjectiveAssistant } from "../../data-model/objective-assistant";
 import { TRideExtended } from "../../data-model/rides/get-extended-rides";
 
 const renderParkValueTableRow = (ride: TRideExtended) => {
+  const {
+    typeData: { bonusValue = 0 },
+  } = ride;
   const cols: string[] = [
     getRideName(ride),
     getRidersString(ride),
-    `${ride.typeData.bonusValue}`,
+    `${bonusValue}`,
     getBaseValueString(ride),
     getValueString(ride),
   ];

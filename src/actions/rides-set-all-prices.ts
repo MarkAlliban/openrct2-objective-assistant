@@ -36,11 +36,13 @@ export const ridesSetAllPrices = (rides: TRideExtended[]) => {
     .filter((ride) => ride.ride.classification === "ride")
     .filter((ride) => ride.ride.excitement > -1)
     .forEach((ride) => {
+      const {
+        typeData: { category },
+      } = ride;
       let price: number | null =
         ride.finances?.maxPrices[getAgeCategory(ride.ride.age || 0)] ?? null;
       if (price === null) return;
-      if (ride.typeData.category === "transport" && ride.ride.price[0] === 0)
-        return;
+      if (category === "transport" && ride.ride.price[0] === 0) return;
 
       if (pricingStrategy === 1) price = Math.min(price, 20);
       if (pricingStrategy === 2) price = 0;

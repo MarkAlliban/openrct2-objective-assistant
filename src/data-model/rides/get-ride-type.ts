@@ -19,7 +19,6 @@ export type TRideTypeData = {
   ratingsMultipliers: [number, number, number];
   bonusValue: number;
   identifier: string;
-  sameTypeAs?: string;
   statRequirements?: TStatRequirements;
 };
 
@@ -718,6 +717,16 @@ const rideDataTable: { type: number; data: TRideTypeData }[] = [
     },
   },
   {
+    type: 56,
+    data: {
+      name: "Multi-Dimension Roller Coaster (alt)",
+      category: "rollercoaster",
+      ratingsMultipliers: [50, 30, 10],
+      bonusValue: 100,
+      identifier: "multi_dimension_rc_alt",
+    },
+  },
+  {
     type: 57,
     data: {
       name: "Flying Roller Coaster",
@@ -731,10 +740,22 @@ const rideDataTable: { type: number; data: TRideTypeData }[] = [
         maxNegativeG: 0.4,
         inversions: 1,
         inversionOverrides: [
-          context.apiVersion >= API_VERSION_FLYING_RC_FIX ? "numberOfDrops" : "",
+          context.apiVersion >= API_VERSION_FLYING_RC_FIX
+            ? "numberOfDrops"
+            : "",
           "maxNegativeG",
         ].filter(Boolean),
       },
+    },
+  },
+  {
+    type: 58,
+    data: {
+      name: "Flying Roller Coaster (alt)",
+      category: "rollercoaster",
+      ratingsMultipliers: [50, 30, 10],
+      bonusValue: 100,
+      identifier: "flying_rc_alt",
     },
   },
   {
@@ -806,6 +827,16 @@ const rideDataTable: { type: number; data: TRideTypeData }[] = [
         rideLength: 170,
         maxUnderground: 50,
       },
+    },
+  },
+  {
+    type: 64,
+    data: {
+      name: "Lay-down Roller Coaster (alt)",
+      category: "rollercoaster",
+      ratingsMultipliers: [50, 30, 10],
+      bonusValue: 100,
+      identifier: "lay_down_rc_alt",
     },
   },
   {
@@ -922,7 +953,6 @@ const rideDataTable: { type: number; data: TRideTypeData }[] = [
       ratingsMultipliers: [50, 30, 10],
       bonusValue: 80,
       identifier: "compact_inverted_rc",
-      sameTypeAs: "Inverted Roller Coaster",
       statRequirements: {
         highestDropHeight: 9,
         maxSpeed: 22,
@@ -1292,28 +1322,6 @@ const rideDataTable: { type: number; data: TRideTypeData }[] = [
     },
   },
 ];
-
-/*
-	UNKNOWN RIDE TYPES:
-  {
-    category: "none",
-    ratingsMultipliers: [50, 30, 10],
-    bonusValue: 100,
-    identifier: "flying_rc_alt",
-  },
-  {
-    category: "none",
-    ratingsMultipliers: [50, 30, 10],
-    bonusValue: 100,
-    identifier: "lay_down_rc_alt",
-  },
-  {
-    category: "none",
-    ratingsMultipliers: [50, 30, 10],
-    bonusValue: 100,
-    identifier: "multi_dimension_rc_alt",
-  },
-*/
 
 export function getRideType(type: number): TRideTypeData {
   const info = rideDataTable.find((r) => r.type === type)?.data;

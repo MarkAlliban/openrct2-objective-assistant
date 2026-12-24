@@ -55,7 +55,7 @@ export const rideExtend = (
   const finances = checkRidePrices(
     ride,
     typeData,
-    duplicateRideTypes.includes(ride.type),
+    duplicateRideTypes.includes(ride.object.index),
     guestHistory.count,
   );
 

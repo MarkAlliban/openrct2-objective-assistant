@@ -27,13 +27,13 @@ const renderCoastersTableRow = (ride: TRideExtended) => {
 const getCoasterText = (
   objective: TObjectiveTarget,
   completed: number[],
-  uniqueTypes: (string | undefined)[],
+  uniqueTypes: number,
   rides: TRideExtended[],
 ) => {
   if (objective.rollercoastersToComplete)
     return `${completed.length >= objective.rollercoastersToComplete.length ? SUCCESS_COLOUR : ""}${completed.length}${TEXT_COLOUR} / ${objective.rollercoasters}`;
   else if (objective.rollercoasters)
-    return `${uniqueTypes.length >= objective.rollercoasters ? SUCCESS_COLOUR : ""}${uniqueTypes.length}${TEXT_COLOUR} / ${objective.rollercoasters}`;
+    return `${uniqueTypes >= objective.rollercoasters ? SUCCESS_COLOUR : ""}${uniqueTypes}${TEXT_COLOUR} / ${objective.rollercoasters}`;
   else return `${rides.length}`;
 };
 
@@ -43,17 +43,18 @@ export const displayCoasters = (
 ) => {
   const { objective } = objectiveAssistant;
 
-  const rides = objectiveAssistant.rides.filter(
-    (ride) => ride.typeData.category === "rollercoaster",
-  );
+  const rides = objectiveAssistant.rides.filter((ride) => {
+    const { typeData } = ride;
+    return typeData.category === "rollercoaster";
+  });
 
-  // Count the qualifying coasters
-  const coasterTypes = rides
+  // Count the unique qualifying coasters
+  const uniqueCoasterTypes = new Set(
+    rides
     .filter((ride) => ride.buildingObjective?.meetsRequirements)
-    .map((ride) => ride.typeData.sameTypeAs || ride.typeData.name);
-  const uniqueTypes = coasterTypes.filter(
-    (type: string, index: number) => coasterTypes.indexOf(type) === index,
-  );
+      .map((ride) => ride.ride.object.index),
+  ).size;
+
   // Count the completed partially-built coasters
   const completed =
     objective.rollercoastersToComplete?.filter(
@@ -65,7 +66,7 @@ export const displayCoasters = (
     ) || [];
 
   // Update the coasters count
-  const text = getCoasterText(objective, completed, uniqueTypes, rides);
+  const text = getCoasterText(objective, completed, uniqueCoasterTypes, rides);
   updateWidget(window, "textCoasters", text);
 
   // Update time limit indicator
